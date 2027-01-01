@@ -43,7 +43,7 @@ public:
 		auto paramVerbose = (*it++).value().toBool();
 
 		auto* request = getRequest( paramHandle );
-		if ( request ) {
+		if ( request != nullptr ) {
 			//curl_easy_setopt( request->Handle, CURLOPT_HEADER, paramVerbose );
 			curl_easy_setopt( request->Handle, CURLOPT_VERBOSE, paramVerbose ? 1L : 0L );
 			//curl_easy_setopt( request->Handle, CURLOPT_WRITEHEADER, paramVerbose );

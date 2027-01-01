@@ -44,7 +44,7 @@ public:
 		auto paramValue = (*it++).value().toInt();
 
 		auto* request = getRequest( paramHandle );
-		if ( request ) {
+		if ( request != nullptr ) {
 			auto option = static_cast<CURLoption>( paramOption );
 
 			// curl reads the value with the exact type of the option, all other options expect pointers

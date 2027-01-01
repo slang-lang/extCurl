@@ -43,7 +43,7 @@ public:
 		auto paramData = (*it++).value().toStdString();
 
 		auto* request = getRequest( paramHandle );
-		if ( request ) {
+		if ( request != nullptr ) {
 			curl_easy_setopt( request->Handle, CURLOPT_POST, 1L );
 			// size of the data to copy from the buffer and send in the request
 			curl_easy_setopt( request->Handle, CURLOPT_POSTFIELDSIZE, static_cast<long>( paramData.size() ) );

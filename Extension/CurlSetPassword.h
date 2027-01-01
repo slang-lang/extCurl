@@ -42,7 +42,7 @@ public:
 		auto paramPassword = (*it++).value().toStdString();
 
 		auto* request = getRequest( paramHandle );
-		if ( request ) {
+		if ( request != nullptr ) {
 			curl_easy_setopt( request->Handle, CURLOPT_PASSWORD, paramPassword.c_str() );
 		}
 

@@ -44,7 +44,7 @@ public:
 		auto paramValue = (*it++).value().toStdString();
 
 		auto* request = getRequest( paramHandle );
-		if ( request ) {
+		if ( request != nullptr ) {
 			auto option = static_cast<CURLoption>( paramOption );
 
 			if ( option == CURLOPT_POSTFIELDS || option == CURLOPT_COPYPOSTFIELDS ) {
@@ -66,7 +66,7 @@ private:
 #if LIBCURL_VERSION_NUM >= 0x074900
 		const auto* info = curl_easy_option_by_id( option );
 
-		return info && info->type == CURLOT_STRING;
+		return info != nullptr && info->type == CURLOT_STRING;
 #else
 		return option >= CURLOPTTYPE_OBJECTPOINT && option < CURLOPTTYPE_FUNCTIONPOINT;
 #endif

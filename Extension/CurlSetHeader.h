@@ -43,7 +43,7 @@ public:
 		auto paramHeader = (*it++).value().toStdString();
 
 		auto* request = getRequest( paramHandle );
-		if ( request ) {
+		if ( request != nullptr ) {
 			request->HeaderList = curl_slist_append( request->HeaderList, paramHeader.c_str() );
 		}
 

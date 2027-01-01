@@ -43,7 +43,7 @@ public:
 		auto paramProgress = (*it++).value().toBool();
 
 		auto* request = getRequest( paramHandle );
-		if ( request ) {
+		if ( request != nullptr ) {
 			curl_easy_setopt( request->Handle, CURLOPT_NOPROGRESS, paramProgress ? 0L : 1L );
 		}
 

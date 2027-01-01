@@ -41,7 +41,7 @@ public:
 		auto paramHandle = (*it++).value().toInt();
 
 		auto* request = getRequest( paramHandle );
-		if ( request ) {
+		if ( request != nullptr ) {
 			delete request;
 			Requests[paramHandle] = nullptr;
 		}

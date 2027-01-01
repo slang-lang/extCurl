@@ -42,7 +42,7 @@ public:
 		auto paramBearer = (*it++).value().toStdString();
 
 		auto* request = getRequest( paramHandle );
-		if ( request ) {
+		if ( request != nullptr ) {
 			curl_easy_setopt( request->Handle, CURLOPT_XOAUTH2_BEARER, paramBearer.c_str() );
 #ifdef CURLAUTH_BEARER
 			curl_easy_setopt( request->Handle, CURLOPT_HTTPAUTH, CURLAUTH_BEARER );

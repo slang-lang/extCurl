@@ -42,7 +42,7 @@ public:
 
 		auto* request = getRequest( paramHandle );
 
-		*result = Runtime::StringType( request ? request->Result : "" );
+		*result = Runtime::StringType( request != nullptr ? request->Result : "" );
 
 		return Runtime::ControlFlow::Normal;
 	}

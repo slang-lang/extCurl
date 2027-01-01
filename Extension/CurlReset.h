@@ -41,7 +41,7 @@ public:
 		auto paramHandle = (*it++).value().toInt();
 
 		auto* request = getRequest( paramHandle );
-		if ( request ) {
+		if ( request != nullptr ) {
 			curl_easy_reset( request->Handle );
 			// the default write function expects a FILE*, but we are writing into a string
 			curl_easy_setopt( request->Handle, CURLOPT_WRITEFUNCTION, Extension::write_data );
