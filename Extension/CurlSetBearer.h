@@ -41,9 +41,8 @@ public:
 		auto paramHandle = (*it++).value().toInt();
 		auto paramBearer = (*it++).value().toStdString();
 
-		if ( paramHandle > 0 && paramHandle < static_cast<int32_t>( Requests.size() ) ) {
-			auto& request = Requests[paramHandle];
-
+		auto* request = getRequest( paramHandle );
+		if ( request ) {
 			curl_easy_setopt( request->Handle, CURLOPT_XOAUTH2_BEARER, paramBearer.c_str() );
 #ifdef CURLAUTH_BEARER
 			curl_easy_setopt( request->Handle, CURLOPT_HTTPAUTH, CURLAUTH_BEARER );

@@ -43,13 +43,33 @@ public:
 		auto paramOption = (*it++).value().toInt();
 		auto paramValue = (*it++).value().toStdString();
 
-		if ( paramHandle > 0 && paramHandle < static_cast<int32_t>( Requests.size() ) ) {
-			auto& request = Requests[paramHandle];
+		auto* request = getRequest( paramHandle );
+		if ( request ) {
+			auto option = static_cast<CURLoption>( paramOption );
 
-			curl_easy_setopt( request->Handle, static_cast<CURLoption>( paramOption ), paramValue.c_str() );
+			if ( option == CURLOPT_POSTFIELDS || option == CURLOPT_COPYPOSTFIELDS ) {
+				// curl does not copy CURLOPT_POSTFIELDS, but our value is gone after this call
+				curl_easy_setopt( request->Handle, CURLOPT_POSTFIELDSIZE, static_cast<long>( paramValue.size() ) );
+				curl_easy_setopt( request->Handle, CURLOPT_COPYPOSTFIELDS, paramValue.c_str() );
+			}
+			else if ( isStringOption( option ) ) {
+				curl_easy_setopt( request->Handle, option, paramValue.c_str() );
+			}
 		}
 
 		return Runtime::ControlFlow::Normal;
+	}
+
+private:
+	// all other options expect a different kind of pointer or a number
+	static bool isStringOption( CURLoption option ) {
+#if LIBCURL_VERSION_NUM >= 0x074900
+		const auto* info = curl_easy_option_by_id( option );
+
+		return info && info->type == CURLOT_STRING;
+#else
+		return option >= CURLOPTTYPE_OBJECTPOINT && option < CURLOPTTYPE_FUNCTIONPOINT;
+#endif
 	}
 };
 

@@ -40,11 +40,9 @@ public:
 		auto it = params.cbegin();
 		auto paramHandle = (*it++).value().toInt();
 
-		if ( paramHandle > 0 && paramHandle < static_cast<int32_t>( Requests.size() ) ) {
-			auto request = Requests[paramHandle];
+		auto* request = getRequest( paramHandle );
 
-			*result = Runtime::StringType( request->Result );
-		}
+		*result = Runtime::StringType( request ? request->Result : "" );
 
 		return Runtime::ControlFlow::Normal;
 	}
