@@ -42,12 +42,10 @@ public:
 		auto paramHandle = (*it++).value().toInt();
 		auto paramVerbose = (*it++).value().toBool();
 
-		if ( paramHandle > 0 && paramHandle < static_cast<int32_t>( Requests.size() ) ) {
-			auto& request = Requests[paramHandle];
-
+		auto* request = getRequest( paramHandle );
+		if ( request != nullptr ) {
 			//curl_easy_setopt( request->Handle, CURLOPT_HEADER, paramVerbose );
-			curl_easy_setopt( request->Handle, CURLOPT_VERBOSE, paramVerbose );
-			curl_easy_setopt( request->Handle, CURLOPT_WRITEDATA, paramVerbose );
+			curl_easy_setopt( request->Handle, CURLOPT_VERBOSE, paramVerbose ? 1L : 0L );
 			//curl_easy_setopt( request->Handle, CURLOPT_WRITEHEADER, paramVerbose );
 		}
 

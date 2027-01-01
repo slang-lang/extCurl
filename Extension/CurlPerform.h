@@ -39,10 +39,9 @@ public:
 		auto it = params.cbegin();
 		auto paramHandle = (*it++).value().toInt();
 
-		int32_t methodResult = 0;
-		if ( paramHandle > 0 && paramHandle < static_cast<int32_t>( Requests.size() ) ) {
-			auto& request = Requests[paramHandle];
-
+		int32_t methodResult = CURLE_BAD_FUNCTION_ARGUMENT;
+		auto* request = getRequest( paramHandle );
+		if ( request != nullptr ) {
 			curl_easy_setopt( request->Handle, CURLOPT_HTTPHEADER, request->HeaderList );
 			curl_easy_setopt( request->Handle, CURLOPT_WRITEDATA, &request->Result );
 

@@ -43,10 +43,17 @@ public:
 		auto paramOption = (*it++).value().toInt();
 		auto paramValue = (*it++).value().toInt();
 
-		if ( paramHandle > 0 && paramHandle < static_cast<int32_t>( Requests.size() ) ) {
-			auto& request = Requests[paramHandle];
+		auto* request = getRequest( paramHandle );
+		if ( request != nullptr ) {
+			auto option = static_cast<CURLoption>( paramOption );
 
-			curl_easy_setopt( request->Handle, static_cast<CURLoption>( paramOption ), paramValue );
+			// curl reads the value with the exact type of the option, all other options expect pointers
+			if ( paramOption >= 0 && paramOption < CURLOPTTYPE_OBJECTPOINT ) {
+				curl_easy_setopt( request->Handle, option, static_cast<long>( paramValue ) );
+			}
+			else if ( paramOption >= CURLOPTTYPE_OFF_T && paramOption < CURLOPTTYPE_OFF_T + 10000 ) {
+				curl_easy_setopt( request->Handle, option, static_cast<curl_off_t>( paramValue ) );
+			}
 		}
 
 		return Runtime::ControlFlow::Normal;

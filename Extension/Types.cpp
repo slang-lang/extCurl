@@ -18,10 +18,16 @@ CurlRequests Requests;
 void cleanup()
 {
 	for ( auto it = Requests.begin(); it != Requests.end(); ++it ) {
-		if ( it->second != nullptr ) {
-			delete it->second;
-		}
+		delete it->second;
 	}
+	Requests.clear();
+}
+
+CurlRequest* getRequest( int64_t handle )
+{
+	auto it = handle > 0 ? Requests.find( static_cast<size_t>( handle ) ) : Requests.end();
+
+	return it != Requests.end() ? it->second : nullptr;
 }
 
 void init()

@@ -40,13 +40,10 @@ public:
 		auto it = params.cbegin();
 		auto paramHandle = (*it++).value().toInt();
 
-		if ( paramHandle > 0 && paramHandle < static_cast<int>( Requests.size() ) ) {
-			auto& request = Requests[paramHandle];
-
-			curl_easy_cleanup( request->Handle );
-
-			request->Handle = nullptr;
-			request->Result.clear();
+		auto* request = getRequest( paramHandle );
+		if ( request != nullptr ) {
+			delete request;
+			Requests[paramHandle] = nullptr;
 		}
 
 		return Runtime::ControlFlow::Normal;

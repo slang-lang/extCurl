@@ -40,7 +40,7 @@ public:
 		auto* newHandle = curl_easy_init();
 
 		int32_t methodResult = 0;
-		if ( newHandle ) {
+		if ( newHandle != nullptr ) {
 			auto* request = new CurlRequest();
 			request->Handle = newHandle;
 
